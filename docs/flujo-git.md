@@ -17,3 +17,9 @@ Este archivo registra la estructura que exige la práctica y se completará con 
 5. `hotfix/responsive-layout`: ajustes de presentación para pantallas estrechas.
 
 Cada incremento debe generar un Pull Request hacia las tres ramas destino indicadas por la guía de la actividad. Registrar aquí el número, destino y estado de cada PR después de publicarlo.
+
+## Registro de incrementos
+
+| Rama | Cambio | PR hacia dev/developer | PR hacia qa | PR hacia main |
+| --- | --- | --- | --- | --- |
+| feature/task-search | Búsqueda por texto y filtros por estado | Pendiente | Pendiente | Pendiente |
