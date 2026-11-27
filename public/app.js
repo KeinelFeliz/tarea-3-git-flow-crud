@@ -20,9 +20,17 @@ function showMessage(text, isError = false) {
 }
 function render() {
   list.replaceChildren();
-  emptyState.hidden = tasks.length > 0;
-  count.textContent = `${tasks.length} ${tasks.length === 1 ? 'tarea' : 'tareas'}`;
-  for (const task of tasks) {
+  const query = searchInput.value.trim().toLocaleLowerCase('es');
+  const status = statusFilter.value;
+  const visibleTasks = tasks.filter(task => {
+    const matchesText = `${task.title} ${task.description}`.toLocaleLowerCase('es').includes(query);
+    const matchesStatus = status === 'all' || (status === 'completed' ? task.completed : !task.completed);
+    return matchesText && matchesStatus;
+  });
+  emptyState.hidden = visibleTasks.length > 0;
+  emptyState.textContent = tasks.length ? 'No hay tareas que coincidan con esos filtros.' : 'Aún no hay tareas. Agrega la primera arriba.';
+  count.textContent = `${visibleTasks.length} de ${tasks.length} ${tasks.length === 1 ? 'tarea' : 'tareas'}`;
+  for (const task of visibleTasks) {
     const item = document.createElement('li');
     item.className = `task${task.completed ? ' is-complete' : ''}`;
     const details = document.createElement('div');
@@ -37,8 +45,7 @@ function render() {
     const remove = document.createElement('button'); remove.type = 'button'; remove.className = 'danger'; remove.textContent = 'Eliminar'; remove.addEventListener('click', () => deleteTask(task));
     actions.append(toggle, edit, remove); item.append(details, actions); list.append(item);
   }
-}
-async function loadTasks() {
+}async function loadTasks() {
   try { tasks = await request('/api/tasks'); render(); }
   catch (error) { showMessage(error.message, true); }
 }
@@ -68,4 +75,5 @@ loadTasks();
 
 searchInput.addEventListener('input', render);
 statusFilter.addEventListener('change', render);
+
 
