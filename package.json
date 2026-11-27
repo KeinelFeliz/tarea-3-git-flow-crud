@@ -1,0 +1,9 @@
+{
+  "name": "tarea-3-git-flow-crud",
+  "version": "1.0.0",
+  "private": true,
+  "description": "CRUD de tareas desarrollado para practicar Git y Git Flow",
+  "main": "server.js",
+  "scripts": { "start": "node server.js" },
+  "engines": { "node": ">=18" }
+}
