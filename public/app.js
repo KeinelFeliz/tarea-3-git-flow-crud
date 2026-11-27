@@ -3,6 +3,7 @@ const list = document.querySelector('#task-list');
 const emptyState = document.querySelector('#empty-state');
 const message = document.querySelector('#message');
 const count = document.querySelector('#task-count');
+const priorityLabels = { low: 'Baja', medium: 'Media', high: 'Alta' };
 const searchInput = document.querySelector('#task-search');
 const statusFilter = document.querySelector('#status-filter');
 let tasks = [];
@@ -36,8 +37,9 @@ function render() {
     const details = document.createElement('div');
     details.className = 'task-details';
     const title = document.createElement('h3'); title.textContent = task.title;
+    const priority = document.createElement('span'); priority.className = priority priority-; priority.textContent = priorityLabels[task.priority] || priorityLabels.medium;
     const description = document.createElement('p'); description.textContent = task.description || 'Sin descripción';
-    details.append(title, description);
+    details.append(title, priority, description);
     const actions = document.createElement('div'); actions.className = 'actions';
     const toggle = document.createElement('button'); toggle.type = 'button'; toggle.className = 'secondary'; toggle.textContent = task.completed ? 'Reabrir' : 'Completar'; toggle.setAttribute('aria-label', `${task.completed ? 'Reabrir' : 'Completar'} ${task.title}`);
     toggle.addEventListener('click', () => updateTask(task, { completed: !task.completed }));
@@ -68,12 +70,13 @@ async function deleteTask(task) {
 form.addEventListener('submit', async event => {
   event.preventDefault();
   const data = new FormData(form);
-  try { await request('/api/tasks', { method: 'POST', body: JSON.stringify({ title: data.get('title'), description: data.get('description') }) }); form.reset(); showMessage('Tarea agregada.'); await loadTasks(); }
+  try { await request('/api/tasks', { method: 'POST', body: JSON.stringify({ title: data.get('title'), description: data.get('description'), priority: data.get('priority') }) }); form.reset(); showMessage('Tarea agregada.'); await loadTasks(); }
   catch (error) { showMessage(error.message, true); }
 });
 loadTasks();
 
 searchInput.addEventListener('input', render);
 statusFilter.addEventListener('change', render);
+
 
 
