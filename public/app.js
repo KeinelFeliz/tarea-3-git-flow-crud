@@ -3,6 +3,8 @@ const list = document.querySelector('#task-list');
 const emptyState = document.querySelector('#empty-state');
 const message = document.querySelector('#message');
 const count = document.querySelector('#task-count');
+const searchInput = document.querySelector('#task-search');
+const statusFilter = document.querySelector('#status-filter');
 let tasks = [];
 
 async function request(path, options = {}) {
@@ -63,3 +65,7 @@ form.addEventListener('submit', async event => {
   catch (error) { showMessage(error.message, true); }
 });
 loadTasks();
+
+searchInput.addEventListener('input', render);
+statusFilter.addEventListener('change', render);
+
