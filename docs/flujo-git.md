@@ -23,3 +23,5 @@ Cada incremento debe generar un Pull Request hacia las tres ramas destino indica
 | Rama | Cambio | PR hacia dev/developer | PR hacia qa | PR hacia main |
 | --- | --- | --- | --- | --- |
 | feature/task-search | Búsqueda por texto y filtros por estado | Pendiente | Pendiente | Pendiente |
+
+| feature/task-priority | Prioridad baja, media o alta | Pendiente | Pendiente | Pendiente |
