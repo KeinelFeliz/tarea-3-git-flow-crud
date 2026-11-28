@@ -25,3 +25,5 @@ Cada incremento debe generar un Pull Request hacia las tres ramas destino indica
 | feature/task-search | Búsqueda por texto y filtros por estado | Pendiente | Pendiente | Pendiente |
 
 | feature/task-priority | Prioridad baja, media o alta | Pendiente | Pendiente | Pendiente |
+
+| feature/task-due-date | Fechas límite opcionales | Pendiente | Pendiente | Pendiente |

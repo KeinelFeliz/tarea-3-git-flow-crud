@@ -41,7 +41,7 @@ const server = http.createServer(async (request, response) => {
         const title = String(input.title || '').trim();
         if (!title) return send(response, 400, { error: 'El título es obligatorio.' });
         const priority = ['low', 'medium', 'high'].includes(input.priority) ? input.priority : 'medium';
-        const task = { id: randomUUID(), title, description: String(input.description || '').trim(), priority, completed: false, createdAt: new Date().toISOString() };
+        const task = { id: randomUUID(), title, description: String(input.description || '').trim(), priority, dueDate: input.dueDate || null, completed: false, createdAt: new Date().toISOString() };
         tasks.unshift(task); saveTasks(tasks); return send(response, 201, task);
       } catch (error) { return send(response, 400, { error: error.message }); }
     }
@@ -50,7 +50,7 @@ const server = http.createServer(async (request, response) => {
     if (request.method === 'PUT') {
       try {
         const input = await bodyOf(request);
-        tasks[index] = { ...tasks[index], title: String(input.title ?? tasks[index].title).trim(), description: String(input.description ?? tasks[index].description).trim(), completed: input.completed ?? tasks[index].completed, priority: ['low', 'medium', 'high'].includes(input.priority) ? input.priority : (tasks[index].priority || 'medium') };
+        tasks[index] = { ...tasks[index], title: String(input.title ?? tasks[index].title).trim(), description: String(input.description ?? tasks[index].description).trim(), completed: input.completed ?? tasks[index].completed, priority: ['low', 'medium', 'high'].includes(input.priority) ? input.priority : (tasks[index].priority || 'medium'), dueDate: input.dueDate === undefined ? (tasks[index].dueDate || null) : (input.dueDate || null) };
         if (!tasks[index].title) return send(response, 400, { error: 'El título es obligatorio.' });
         saveTasks(tasks); return send(response, 200, tasks[index]);
       } catch (error) { return send(response, 400, { error: error.message }); }
@@ -65,4 +65,5 @@ const server = http.createServer(async (request, response) => {
   fs.readFile(filePath, (error, content) => error ? send(response, 404, 'No encontrado', 'text/plain; charset=utf-8') : send(response, 200, content, mime[path.extname(filePath)] || 'application/octet-stream'));
 });
 server.listen(port, () => console.log(`CRUD disponible en http://localhost:${port}`));
+
 
