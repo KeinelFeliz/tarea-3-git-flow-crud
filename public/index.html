@@ -21,7 +21,10 @@
         <label for="title">Título</label>
         <input id="title" name="title" maxlength="100" required placeholder="Ej. Preparar presentación">
         <label for="description">Descripción <span>(opcional)</span></label>
-        <textarea id="description" name="description" rows="3" maxlength="500" placeholder="Agrega algunos detalles"></textarea>
+        <textarea id="description" name="description" rows="3" maxlength="500" placeholder="Agrega algunos detalles"></textarea>        <label for="priority">Prioridad</label>
+        <select id="priority" name="priority"><option value="low">Baja</option><option value="medium" selected>Media</option><option value="high">Alta</option></select>
+        <label for="dueDate">Fecha límite <span>(opcional)</span></label>
+        <input id="dueDate" name="dueDate" type="date">
         <button class="primary" type="submit">Agregar tarea</button>
       </form>
       <p id="message" role="status" aria-live="polite"></p>
@@ -36,6 +39,7 @@
   </main>
 </body>
 </html>
+
 
 
 
