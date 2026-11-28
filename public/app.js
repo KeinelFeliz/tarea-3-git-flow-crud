@@ -39,6 +39,7 @@ function render() {
     const title = document.createElement('h3'); title.textContent = task.title;
     const priority = document.createElement('span'); priority.className = priority priority-; priority.textContent = priorityLabels[task.priority] || priorityLabels.medium;
     const description = document.createElement('p'); description.textContent = task.description || 'Sin descripción';
+    if (task.dueDate) { const dueDate = document.createElement('p'); dueDate.className = 'due-date'; dueDate.textContent = 'Vence: ' + new Date(task.dueDate + 'T00:00:00').toLocaleDateString('es'); details.append(title, priority, dueDate, description); } else { details.append(title, priority, description); }
     details.append(title, priority, description);
     const actions = document.createElement('div'); actions.className = 'actions';
     const toggle = document.createElement('button'); toggle.type = 'button'; toggle.className = 'secondary'; toggle.textContent = task.completed ? 'Reabrir' : 'Completar'; toggle.setAttribute('aria-label', `${task.completed ? 'Reabrir' : 'Completar'} ${task.title}`);
@@ -70,13 +71,14 @@ async function deleteTask(task) {
 form.addEventListener('submit', async event => {
   event.preventDefault();
   const data = new FormData(form);
-  try { await request('/api/tasks', { method: 'POST', body: JSON.stringify({ title: data.get('title'), description: data.get('description'), priority: data.get('priority') }) }); form.reset(); showMessage('Tarea agregada.'); await loadTasks(); }
+  try { await request('/api/tasks', { method: 'POST', body: JSON.stringify({ title: data.get('title'), description: data.get('description'), priority: data.get('priority'), dueDate: data.get('dueDate') }) }); form.reset(); showMessage('Tarea agregada.'); await loadTasks(); }
   catch (error) { showMessage(error.message, true); }
 });
 loadTasks();
 
 searchInput.addEventListener('input', render);
 statusFilter.addEventListener('change', render);
+
 
 
 
