@@ -6,6 +6,8 @@ const count = document.querySelector('#task-count');
 const priorityLabels = { low: 'Baja', medium: 'Media', high: 'Alta' };
 const searchInput = document.querySelector('#task-search');
 const statusFilter = document.querySelector('#status-filter');
+const editDialog = document.querySelector('#edit-dialog');
+const editForm = document.querySelector('#edit-form');
 let tasks = [];
 
 async function request(path, options = {}) {
@@ -56,14 +58,14 @@ async function updateTask(task, changes) {
   try { await request(`/api/tasks/${encodeURIComponent(task.id)}`, { method: 'PUT', body: JSON.stringify(changes) }); showMessage('Tarea actualizada.'); await loadTasks(); }
   catch (error) { showMessage(error.message, true); }
 }
-async function editTask(task) {
-  const title = window.prompt('Nuevo título:', task.title);
-  if (title === null) return;
-  const description = window.prompt('Nueva descripción:', task.description);
-  if (description === null) return;
-  await updateTask(task, { title, description });
-}
-async function deleteTask(task) {
+function editTask(task) {
+  editForm.elements.title.value = task.title;
+  editForm.elements.description.value = task.description;
+  editForm.elements.priority.value = task.priority || 'medium';
+  editForm.elements.dueDate.value = task.dueDate || '';
+  editForm.dataset.taskId = task.id;
+  editDialog.showModal();
+}async function deleteTask(task) {
   if (!window.confirm(`¿Eliminar «${task.title}»?`)) return;
   try { await request(`/api/tasks/${encodeURIComponent(task.id)}`, { method: 'DELETE' }); showMessage('Tarea eliminada.'); await loadTasks(); }
   catch (error) { showMessage(error.message, true); }
@@ -82,3 +84,16 @@ statusFilter.addEventListener('change', render);
 
 
 
+
+editForm.addEventListener('submit', async event => {
+  event.preventDefault();
+  const data = new FormData(editForm);
+  const taskId = editForm.dataset.taskId;
+  try {
+    await request(`/api/tasks/${encodeURIComponent(taskId)}`, { method: 'PUT', body: JSON.stringify({ title: data.get('title'), description: data.get('description'), priority: data.get('priority'), dueDate: data.get('dueDate') }) });
+    editDialog.close();
+    showMessage('Tarea actualizada.');
+    await loadTasks();
+  } catch (error) { showMessage(error.message, true); }
+});
+document.querySelector('#cancel-edit').addEventListener('click', () => editDialog.close());
