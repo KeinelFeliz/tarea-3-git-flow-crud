@@ -29,3 +29,5 @@ Cada incremento debe generar un Pull Request hacia las tres ramas destino indica
 | feature/task-due-date | Fechas límite opcionales | Pendiente | Pendiente | Pendiente |
 
 | feature/task-edit-form | Edición completa mediante formulario | Pendiente | Pendiente | Pendiente |
+
+| hotfix/responsive-layout | Ajustes responsive para móviles | Pendiente | Pendiente | Pendiente |
